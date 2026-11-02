@@ -1,0 +1,16 @@
+{
+  "library": "tokenizers",
+  "version": "0.22.2",
+  "module": "tokenizers",
+  "package": "jittor-tokenizers",
+  "core_version": "2.0.2",
+  "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "default_suite": "offline",
+  "suites": {
+    "offline": [
+      "tests/bindings/test_normalizers.py",
+      "tests/bindings/test_pre_tokenizers.py",
+      "tests/bindings/test_decoders.py"
+    ]
+  }
+}

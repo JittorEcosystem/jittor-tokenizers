@@ -1,0 +1,472 @@
+{
+  "cases": [],
+  "upstream_features": [
+    {
+      "id": "test:bindings/python/tests/bindings/test_decoders.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_decoders.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_encoding.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_encoding.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_models.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_models.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_normalizers.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_normalizers.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_pre_tokenizers.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_pre_tokenizers.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_processors.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_processors.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_tokenizer.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_tokenizer.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/bindings/test_trainers.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/bindings/test_trainers.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/documentation/test_pipeline.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/documentation/test_pipeline.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/documentation/test_quicktour.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/documentation/test_quicktour.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/documentation/test_tutorial_train_from_iterators.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/documentation/test_tutorial_train_from_iterators.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/implementations/test_base_tokenizer.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/implementations/test_base_tokenizer.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/implementations/test_bert_wordpiece.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/implementations/test_bert_wordpiece.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/implementations/test_byte_level_bpe.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/implementations/test_byte_level_bpe.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/implementations/test_char_bpe.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/implementations/test_char_bpe.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/implementations/test_sentencepiece.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/implementations/test_sentencepiece.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "test:bindings/python/tests/test_serialization.py",
+      "group": "tests",
+      "sources": [
+        "bindings/python/tests/test_serialization.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "example:bindings/python/examples/custom_components.py",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/custom_components.py"
+      ],
+      "entry_kind": "official-script"
+    },
+    {
+      "id": "example:bindings/python/examples/example.py",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/example.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry_kind": "official-script"
+    },
+    {
+      "id": "example:bindings/python/examples/train_bert_wordpiece.py",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/train_bert_wordpiece.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry_kind": "official-script"
+    },
+    {
+      "id": "example:bindings/python/examples/train_bytelevel_bpe.py",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/train_bytelevel_bpe.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry_kind": "official-script"
+    },
+    {
+      "id": "example:bindings/python/examples/train_with_datasets.py",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/train_with_datasets.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "entry_kind": "official-script"
+    }
+  ]
+}
