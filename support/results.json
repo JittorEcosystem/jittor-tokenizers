@@ -1830,9 +1830,12 @@
           ]
         ],
         "normalized": " hello there my dear dear friend!",
-        "custom_decoder_type": "Decoder",
-        "custom_decoder_output": null,
-        "custom_decoder_error": "Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'",
+        "custom_decoder": {
+          "attached_type": "Decoder",
+          "invoked_by_example": false,
+          "output": null,
+          "error": "Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'"
+        },
         "tensor": {
           "owner": "torch.Tensor",
           "shape": [

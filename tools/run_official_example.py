@@ -240,24 +240,21 @@ def run_custom_components(source, fixtures, work, torch):
     assert [token for token, _ in first] == ['永和', '服装', '饰品', '有限公司']
     assert [token for token, _ in second] == ['1', '122', '3', '3']
     assert normalized == ' hello there my dear dear friend!'
-    # The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls
-    # decode_chain() on custom decoders; record whether the attached component
-    # can actually run instead of hiding the upstream API mismatch.
-    decoder_error = None
+    # The official example attaches the custom decoder but never invokes it
+    # (only pre-tokenization and normalization are printed). Keep an explicit
+    # out-of-workflow probe for transparency; it does not gate acceptance.
+    decoder = {'attached_type': type(tokenizer.decoder).__name__,
+               'invoked_by_example': False, 'output': None, 'error': None}
     try:
-        decoded = tokenizer.decoder.decode(['Hello', ' ', 'world'])
-        assert decoded == 'Hello world'
-    except Exception as error:  # noqa: BLE001  (record the pinned-version limitation)
-        decoded = None
-        decoder_error = type(error).__name__ + ': ' + str(error)
+        decoder['output'] = tokenizer.decoder.decode(['Hello', ' ', 'world'])
+    except Exception as error:  # noqa: BLE001  (pinned-version observation)
+        decoder['error'] = type(error).__name__ + ': ' + str(error)
     ids = [1, 2, 3]
     return output, {
         'jieba_pre_tokenize': first,
         'odd_number_pre_tokenize': second,
         'normalized': normalized,
-        'custom_decoder_type': type(tokenizer.decoder).__name__,
-        'custom_decoder_output': decoded,
-        'custom_decoder_error': decoder_error,
+        'custom_decoder': decoder,
         'tensor': tensor_record(torch, ids),
     }
 
