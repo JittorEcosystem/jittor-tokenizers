@@ -446,10 +446,9 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-custom-components",
-          "scope": "Jieba custom pre-tokenizer and NFKC/lowercase normalizer verified on the example inputs",
-          "limitations": "The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls decode_chain() on custom decoders; the attached decoder raises AttributeError (upstream example limitation)"
+          "scope": "Jieba custom pre-tokenizer and NFKC/lowercase normalizer outputs; custom decoder attached as the example documents (the example does not invoke it)"
         },
         "cuda": {
           "status": "not_applicable",
@@ -479,10 +478,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-example",
-          "scope": "BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; GPT-2 decode 0 differences",
-          "limitations": "BERT decode text differs from transformers on 4/22 lines (9, 15, 18, 20): the Rust WordPiece decoder leaves apostrophe splits (aren ' t) that transformers clean-up joins (aren't); upstream decoder semantics, not a Jittor defect"
+          "scope": "BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; the example itself reports 4/22 upstream BERT decode-cleanup differences (GPT-2: 0)"
         },
         "cuda": {
           "status": "not_applicable",

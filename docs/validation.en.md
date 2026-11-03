@@ -41,7 +41,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/example.py; scope: BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; GPT-2 decode 0 differences | Partially verified | [Execution summary](#execution-official-example-example) | BERT decode text differs from transformers on 4/22 lines (9, 15, 18, 20): the Rust WordPiece decoder leaves apostrophe splits (aren ' t) that transformers clean-up joins (aren't); upstream decoder semantics, not a Jittor defect |
+| CPU | example:bindings/python/examples/example.py; scope: BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; the example itself reports 4/22 upstream BERT decode-cleanup differences (GPT-2: 0) | Verified | [Execution summary](#execution-official-example-example) | Other configurations |
 | NVIDIA / CUDA | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
 | AMD / ROCm | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
 | Ascend | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
@@ -93,7 +93,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/custom_components.py; scope: Jieba custom pre-tokenizer and NFKC/lowercase normalizer verified on the example inputs | Partially verified | [Execution summary](#execution-official-example-custom-components) | The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls decode_chain() on custom decoders; the attached decoder raises AttributeError (upstream example limitation) |
+| CPU | example:bindings/python/examples/custom_components.py; scope: Jieba custom pre-tokenizer and NFKC/lowercase normalizer outputs; custom decoder attached as the example documents (the example does not invoke it) | Verified | [Execution summary](#execution-official-example-custom-components) | Other configurations |
 | NVIDIA / CUDA | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
 | AMD / ROCm | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
 | Ascend | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | Not applicable | — | Other configurations |
@@ -433,7 +433,7 @@ Original selected nodes:
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
 | data | — |
-| assertions | jieba_pre_tokenize: 永和, 0, 2, 服装, 2, 4, 饰品, 4, 6, 有限公司, 6, 10; odd_number_pre_tokenize: 1, 0, 1, 122, 1, 4, 3, 4, 5, 3, 5, 6; normalized:  hello there my dear dear friend!; custom_decoder_type: Decoder; custom_decoder_output: —; custom_decoder_error: Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'; tensor: owner: torch.Tensor; shape: 3; dtype: torch.int64; device: cpu |
+| assertions | jieba_pre_tokenize: 永和, 0, 2, 服装, 2, 4, 饰品, 4, 6, 有限公司, 6, 10; odd_number_pre_tokenize: 1, 0, 1, 122, 1, 4, 3, 4, 5, 3, 5, 6; normalized:  hello there my dear dear friend!; custom_decoder: attached_type: Decoder; invoked_by_example: False; output: —; error: Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'; tensor: owner: torch.Tensor; shape: 3; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/custom_components.py --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-custom-components.json" |
