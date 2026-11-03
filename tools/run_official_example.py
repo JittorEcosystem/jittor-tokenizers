@@ -1,11 +1,11 @@
 """Execute one official Tokenizers example in an isolated tree under Jittor.
 
 The official example source is read from the hash-locked upstream snapshot and
-run unchanged except for the documented local inputs: CLI flags point at the
-``--fixtures`` directory, and the visualizer notebook's shell cells (``!wget``)
-are skipped because their files are staged from the same fixtures. Evidence is
-written exclusively to an external path; ``--update-results`` imports the
-verified record into ``support/results.json``.
+run unchanged: CLI flags point at the ``--fixtures`` directory, and the
+visualizer notebook's shell cells (``!wget``) are executed as written. Every
+fixture that mirrors an official file is checked against its published SHA256.
+Evidence is written exclusively to an external path; ``--update-results``
+imports the verified record into ``support/results.json``.
 """
 import argparse
 import contextlib
@@ -15,6 +15,7 @@ import json
 import os
 import runpy
 import shutil
+import subprocess
 import sys
 import tempfile
 import traceback
@@ -25,7 +26,9 @@ from _runtime import runtime
 from validation_report import anchor
 
 FIXTURES = {
-    'bindings/python/examples/example.py': ['bert-base-uncased-vocab.txt'],
+    'bindings/python/examples/example.py': [
+        'bert-base-uncased-vocab.txt', 'gpt2-vocab.json', 'gpt2-merges.txt',
+    ],
     'bindings/python/examples/train_bert_wordpiece.py': ['corpus.txt'],
     'bindings/python/examples/train_bytelevel_bpe.py': ['corpus.txt'],
     'bindings/python/examples/train_with_datasets.py': [],
@@ -33,6 +36,14 @@ FIXTURES = {
     'bindings/python/examples/using_the_visualizer.ipynb': [
         'bert-base-uncased-vocab.txt', 'roberta-base-vocab.json', 'roberta-base-merges.txt',
     ],
+}
+# SHA256 of the files the official examples reference (S3, Hugging Face Hub).
+OFFICIAL_SHA256 = {
+    'bert-base-uncased-vocab.txt': '07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3',
+    'roberta-base-vocab.json': '9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655',
+    'roberta-base-merges.txt': '1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5',
+    'gpt2-vocab.json': 'f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f',
+    'gpt2-merges.txt': '1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5',
 }
 NOTEBOOK_INPUTS = {
     '/tmp/bert-base-uncased-vocab.txt': 'bert-base-uncased-vocab.txt',
@@ -60,22 +71,30 @@ def capture_script(path, argv, work):
     return namespace, stream.getvalue()
 
 
-def capture_notebook(path):
-    """Execute notebook code cells, skipping shell/IPython preparation lines."""
+def capture_notebook(path, work):
+    """Execute notebook code cells; shell cells are run as written."""
     notebook = json.loads(Path(path).read_text())
     namespace = {'__name__': '__main__'}
     stream = io.StringIO()
+    shell = []
     with contextlib.redirect_stdout(stream):
         for index, cell in enumerate(notebook['cells']):
             if cell['cell_type'] != 'code':
                 continue
-            source = '\n'.join(
-                line for line in ''.join(cell['source']).splitlines()
-                if not line.lstrip().startswith(('!', '%'))
-            )
+            lines = []
+            for line in ''.join(cell['source']).splitlines():
+                stripped = line.lstrip()
+                if stripped.startswith('!'):
+                    command = stripped[1:].strip()
+                    subprocess.run(command, shell=True, check=True, cwd=work,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+                    shell.append(command)
+                elif not stripped.startswith('%'):
+                    lines.append(line)
+            source = '\n'.join(lines)
             if source.strip():
                 exec(compile(source, f'{Path(path).name}#cell-{index}', 'exec'), namespace)
-    return namespace, stream.getvalue()
+    return namespace, stream.getvalue(), shell
 
 
 def tensor_record(torch, ids):
@@ -95,25 +114,41 @@ def tensor_record(torch, ids):
 
 def run_encoding_decoding(source, fixtures, work, torch):
     import transformers  # noqa: F401  (the official example compares both frontends)
-    vocab = fixtures / 'bert-base-uncased-vocab.txt'
-    namespace, output = capture_script(
-        source, ['--type', 'bert', '--vocab', str(vocab)], work)
-    text, encoded = namespace['text'], namespace['encoded_r']
-    assert len(text) == len(encoded) and encoded
-    # The example's purpose is Rust/transformers parity; decode text may differ
-    # on blank or special-token lines, so only token IDs are accepted here.
-    ids_differences = int(namespace['diff_ids'])
-    assert ids_differences == 0
-    ids = list(encoded[0].ids)
-    return output, {
-        'config': 'bert',
-        'input_lines': len(text),
-        'encoded_sequences': len(encoded),
-        'ids_differences': ids_differences,
-        'decoding_differences': int(namespace['diff_decoded']),
-        'first_ids': ids,
-        'tensor': tensor_record(torch, ids),
+    configs = {
+        'bert': ['--type', 'bert', '--vocab', str(fixtures / 'bert-base-uncased-vocab.txt')],
+        'gpt2': ['--type', 'gpt2', '--vocab', str(fixtures / 'gpt2-vocab.json'),
+                 '--merges', str(fixtures / 'gpt2-merges.txt')],
     }
+    outputs, results = [], {}
+    for config, argv in configs.items():
+        namespace, output = capture_script(source, argv, work)
+        outputs.append(output)
+        text, encoded = namespace['text'], namespace['encoded_r']
+        assert len(text) == len(encoded) and encoded
+        # The example's purpose is Rust/transformers parity. Token IDs must match;
+        # decode text can still differ on upstream clean-up semantics.
+        ids_differences = int(namespace['diff_ids'])
+        assert ids_differences == 0
+        decoded_r, decoded_p = namespace['decoded_r'], namespace['decoded_p']
+        assert len(decoded_r) == len(decoded_p) == len(text)
+        difference_lines = [index for index, (a, b) in enumerate(zip(decoded_r, decoded_p))
+                            if a != b]
+        assert len(difference_lines) == int(namespace['diff_decoded'])
+        # Use a non-empty text line for the tensor check.
+        line, sample = next((index, encoding) for index, encoding in enumerate(encoded)
+                            if text[index].strip() and encoding.ids)
+        ids = list(sample.ids)
+        results[config] = {
+            'input_lines': len(text),
+            'encoded_sequences': len(encoded),
+            'ids_differences': ids_differences,
+            'decoding_differences': len(difference_lines),
+            'decoding_difference_lines': difference_lines,
+            'sample_line': line,
+            'sample_ids': ids,
+            'tensor': tensor_record(torch, ids),
+        }
+    return ''.join(outputs), {'configs': results}
 
 
 def run_bert_wordpiece(source, fixtures, work, torch):
@@ -128,12 +163,19 @@ def run_bert_wordpiece(source, fixtures, work, torch):
     encoded = tokenizer.encode('Training WordPiece is very easy.')
     assert encoded.tokens
     ids = list(encoded.ids)
+    # The example saves the learned vocab; prove the saved file reloads. from_file
+    # adds the standard [CLS]/[SEP] post-processor, so compare the bare encoding.
+    reloaded = namespace['BertWordPieceTokenizer'].from_file(str(vocab_file))
+    reload_ids = list(reloaded.encode('Training WordPiece is very easy.',
+                                      add_special_tokens=False).ids)
+    assert reload_ids == ids
     return output, {
         'vocab_file': vocab_file.name,
         'vocab_entries': len(vocab_file.read_text().splitlines()),
         'sample_tokens': list(encoded.tokens),
         'sample_ids': ids,
         'decoded': tokenizer.decode(ids),
+        'reload_ids_match': True,
         'tensor': tensor_record(torch, ids),
     }
 
@@ -153,6 +195,9 @@ def run_bytelevel_bpe(source, fixtures, work, torch):
     ids = list(encoded.ids)
     decoded = tokenizer.decode(ids)
     assert decoded.strip() == text
+    reloaded = namespace['ByteLevelBPETokenizer'](
+        str(vocab_file), str(merges_file), add_prefix_space=True)
+    assert list(reloaded.encode(text).ids) == ids
     return output, {
         'vocab_file': vocab_file.name,
         'vocab_entries': len(json.loads(vocab_file.read_text())),
@@ -160,6 +205,7 @@ def run_bytelevel_bpe(source, fixtures, work, torch):
         'sample_tokens': list(encoded.tokens),
         'sample_ids': ids,
         'decoded_round_trip': decoded,
+        'reload_ids_match': True,
         'tensor': tensor_record(torch, ids),
     }
 
@@ -194,12 +240,24 @@ def run_custom_components(source, fixtures, work, torch):
     assert [token for token, _ in first] == ['永和', '服装', '饰品', '有限公司']
     assert [token for token, _ in second] == ['1', '122', '3', '3']
     assert normalized == ' hello there my dear dear friend!'
+    # The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls
+    # decode_chain() on custom decoders; record whether the attached component
+    # can actually run instead of hiding the upstream API mismatch.
+    decoder_error = None
+    try:
+        decoded = tokenizer.decoder.decode(['Hello', ' ', 'world'])
+        assert decoded == 'Hello world'
+    except Exception as error:  # noqa: BLE001  (record the pinned-version limitation)
+        decoded = None
+        decoder_error = type(error).__name__ + ': ' + str(error)
     ids = [1, 2, 3]
     return output, {
         'jieba_pre_tokenize': first,
         'odd_number_pre_tokenize': second,
         'normalized': normalized,
         'custom_decoder_type': type(tokenizer.decoder).__name__,
+        'custom_decoder_output': decoded,
+        'custom_decoder_error': decoder_error,
         'tensor': tensor_record(torch, ids),
     }
 
@@ -208,7 +266,11 @@ def run_visualizer(source, fixtures, work, torch):
     import IPython  # noqa: F401  (EncodingVisualizer uses IPython HTML display)
     for target, name in NOTEBOOK_INPUTS.items():
         shutil.copyfile(fixtures / name, target)
-    namespace, output = capture_notebook(source)
+    namespace, output, shell = capture_notebook(source, work)
+    # The notebook downloads its inputs; the bytes must be the official ones.
+    downloaded = {target: digest(target) for target in NOTEBOOK_INPUTS}
+    for target, name in NOTEBOOK_INPUTS.items():
+        assert downloaded[target] == OFFICIAL_SHA256[name]
     tokenizer = namespace['tokenizer']
     roberta_tokenizer = namespace['roberta_tokenizer']
     visualizer = namespace['EncodingVisualizer']
@@ -232,6 +294,8 @@ def run_visualizer(source, fixtures, work, torch):
         'bert_tokens': len(encoded.tokens),
         'roberta_tokens': len(roberta_tokenizer.encode(text).tokens),
         'html_chars': [len(html) for html in rendered_html],
+        'shell_cells': shell,
+        'input_sha256': downloaded,
         'unk_token_regex_sample': unk_sample,
         'unk_token_regex_match': bool(
             namespace['EncodingVisualizer'].unk_token_regex.search(unk_sample)),
@@ -272,6 +336,9 @@ def main():
                if not (fixtures / name).is_file()]
     if missing:
         raise ValueError('Missing fixtures: ' + ', '.join(missing))
+    for name in FIXTURES[args.task]:
+        if name in OFFICIAL_SHA256 and digest(fixtures / name) != OFFICIAL_SHA256[name]:
+            raise ValueError('Fixture is not the official file: ' + name)
 
     out.parent.mkdir(parents=True, exist_ok=True)
     work = args.workdir.resolve() if args.workdir else Path(
@@ -287,6 +354,8 @@ def main():
         'scope': ('Official example workflow with local fixtures; '
                   'data/tokenizer assertions under the Jittor CPU runtime'),
         'fixtures': {name: digest(fixtures / name) for name in FIXTURES[args.task]},
+        'official_fixtures': {name: OFFICIAL_SHA256[name] for name in FIXTURES[args.task]
+                              if name in OFFICIAL_SHA256},
         'command': (f'python tools/run_official_example.py --task {args.task} '
                     f'--backend {args.backend} --fixtures "$STATE/fixtures" '
                     f'--evidence "$STATE/evidence/{out.name}"'),

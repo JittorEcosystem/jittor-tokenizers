@@ -143,11 +143,32 @@ def test_official_python_examples_include_visualization_notebook():
     assert all(claim['status']=='unverified' for claim in new['backends'].values())
 
 def test_every_official_example_has_a_runner_and_fixture_contract():
-    from run_official_example import FIXTURES,HANDLERS
+    from run_official_example import FIXTURES,HANDLERS,OFFICIAL_SHA256
     lock=provenance.check_source()
     examples={row['sources'][0] for row in catalog.discover(lock) if row['group']=='examples'}
     assert examples==set(HANDLERS)==set(FIXTURES)
     assert all(isinstance(names,list) for names in FIXTURES.values())
+    assert set(OFFICIAL_SHA256)<={name for names in FIXTURES.values() for name in names}
+    assert all(len(value)==64 and int(value,16)>=0 for value in OFFICIAL_SHA256.values())
+
+
+def test_full_verification_requires_complete_evidence():
+    source='examples/x.py'
+    lock={'repository':'repo','commit':'fixed','files':{source:'hash'}}
+    names={source:{'zh':'示例','en':'Example'}}
+    def cases(status,limitations=None,claim_limitations=None):
+        row={'id':'example:'+source,'group':'examples','sources':[source],'backends':{d:{'status':'unverified'} for d in validation_report.DEVICES}}
+        row['backends']['cpu']={'status':status,'run_id':'run'}
+        if claim_limitations:row['backends']['cpu']['limitations']=claim_limitations
+        if limitations:row['limitations']=limitations
+        return validation_report.make_tasks({'cases':[],'upstream_features':[row]},lock,names)[1]['cases']
+    complete=cases('supported')
+    assert validation_report.status(complete,'cpu')=='verified'
+    assert validation_report.label('verified',False)=='验证'
+    assert validation_report.status(cases('bounded_pass'),'cpu')=='partial'
+    assert validation_report.status(cases('supported','uncovered part'),'cpu')=='partial'
+    assert validation_report.status(cases('supported',claim_limitations='uncovered part'),'cpu')=='partial'
+    assert validation_report.status(complete,'cuda')=='unverified'
 
 
 def test_device_claims_require_matching_candidate_records():

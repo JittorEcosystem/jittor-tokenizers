@@ -29,6 +29,6 @@ python tools/run_official_example.py --task bindings/python/examples/train_bert_
   --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/wordpiece.json"
 ```
 
-`--task` 选择哈希锁定的官方示例，脚本在仓外隔离目录原样执行；Notebook 的 shell 单元跳过，输入由 fixtures 预置。fixtures 需包含 `corpus.txt`、`bert-base-uncased-vocab.txt`、`roberta-base-vocab.json` 与 `roberta-base-merges.txt`；可视化 Notebook 使用官方固定的 `/tmp` 路径。`--update-results` 把已验证记录（含 Jittor 张量所有权与 fallback 计数）写入 `support/results.json`。
+`--task` 选择哈希锁定的官方示例，脚本在仓外隔离目录原样执行；Notebook 的 shell 单元按原样运行，且每个对应官方文件的 fixtures 在运行前按发布 SHA256 校验。fixtures 需包含 `corpus.txt`、`bert-base-uncased-vocab.txt`、`gpt2-vocab.json`、`gpt2-merges.txt`、`roberta-base-vocab.json` 与 `roberta-base-merges.txt`；`gpt2` 配置还需离线 Hugging Face 缓存中的 `gpt2` tokenizer。可视化 Notebook 使用官方固定的 `/tmp` 路径。`--update-results` 把已验证记录（含 Jittor 张量所有权与 fallback 计数）写入 `support/results.json`。
 
 已记录的 CPU 配置：官方归一化、预分词与解码单测71项通过。本地 WordLevel 示例在独立原生 PyTorch 与 Jittor 环境中得到相同固定 token ID 和2×2 int64张量。

@@ -12,9 +12,9 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | test:bindings/python/tests/bindings/test_decoders.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | Other configurations |
-| CPU | test:bindings/python/tests/bindings/test_normalizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | Other configurations |
-| CPU | test:bindings/python/tests/bindings/test_pre_tokenizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | Other configurations |
+| CPU | test:bindings/python/tests/bindings/test_decoders.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
+| CPU | test:bindings/python/tests/bindings/test_normalizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
+| CPU | test:bindings/python/tests/bindings/test_pre_tokenizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | Partially verified | [Execution summary](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -27,7 +27,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/example.py; scope: BERT WordPiece on 22 fixed lines; Rust/transformers token-ID parity (0 differences), decode differences recorded | Partially verified | [Execution summary](#execution-official-example-example) | Other configurations |
+| CPU | example:bindings/python/examples/example.py; scope: BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; GPT-2 decode 0 differences | Partially verified | [Execution summary](#execution-official-example-example) | BERT decode text differs from transformers on 4/22 lines (9, 15, 18, 20): the Rust WordPiece decoder leaves apostrophe splits (aren ' t) that transformers clean-up joins (aren't); upstream decoder semantics, not a Jittor defect |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -40,7 +40,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/train_bert_wordpiece.py; scope: WordPiece training on fixtures/corpus.txt; saved vocab and sample encode/decode | Partially verified | [Execution summary](#execution-official-example-train-bert-wordpiece) | Other configurations |
+| CPU | example:bindings/python/examples/train_bert_wordpiece.py; scope: WordPiece training on fixtures/corpus.txt; saved vocab reloads and encodes identically | Verified | [Execution summary](#execution-official-example-train-bert-wordpiece) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -53,7 +53,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/train_bytelevel_bpe.py; scope: Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges and decode round trip | Partially verified | [Execution summary](#execution-official-example-train-bytelevel-bpe) | Other configurations |
+| CPU | example:bindings/python/examples/train_bytelevel_bpe.py; scope: Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges reload and decode round trip | Verified | [Execution summary](#execution-official-example-train-bytelevel-bpe) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -66,7 +66,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/train_with_datasets.py; scope: BPE training from the cached wikitext-103-raw-v1 train split; sample encode | Partially verified | [Execution summary](#execution-official-example-train-with-datasets) | Other configurations |
+| CPU | example:bindings/python/examples/train_with_datasets.py; scope: BPE training on the official wikitext-103-raw-v1 train split (1,801,350 rows); sample encode | Verified | [Execution summary](#execution-official-example-train-with-datasets) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -79,7 +79,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/custom_components.py; scope: Jieba and custom normalizer, pre-tokenizer and decoder assertions | Partially verified | [Execution summary](#execution-official-example-custom-components) | Other configurations |
+| CPU | example:bindings/python/examples/custom_components.py; scope: Jieba custom pre-tokenizer and NFKC/lowercase normalizer verified on the example inputs | Partially verified | [Execution summary](#execution-official-example-custom-components) | The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls decode_chain() on custom decoders; the attached decoder raises AttributeError (upstream example limitation) |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -92,7 +92,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | example:bindings/python/examples/using_the_visualizer.ipynb; scope: Official notebook with BERT/RoBERTa fixtures; rendered HTML and annotation assertions | Partially verified | [Execution summary](#execution-official-example-using-the-visualizer) | Other configurations |
+| CPU | example:bindings/python/examples/using_the_visualizer.ipynb; scope: Official notebook executed including its wget cells (official SHA256 inputs); BERT/RoBERTa HTML and annotation assertions | Verified | [Execution summary](#execution-official-example-using-the-visualizer) | Other configurations |
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
@@ -287,7 +287,7 @@ Original selected nodes:
 | placement_scope | — |
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
-| assertions | config: bert; input_lines: 22; encoded_sequences: 22; ids_differences: 0; decoding_differences: 4; first_ids: 101, 102; tensor: owner: torch.Tensor; shape: 2; dtype: torch.int64; device: cpu |
+| assertions | configs: bert: input_lines: 22; encoded_sequences: 22; ids_differences: 0; decoding_differences: 4; decoding_difference_lines: 9, 15, 18, 20; sample_line: 1; sample_ids: 101, 1996, 16729, 1997, 18750, 1010, 2011, 5199, 12420, 102; tensor: owner: torch.Tensor; shape: 10; dtype: torch.int64; device: cpu; gpt2: input_lines: 22; encoded_sequences: 22; ids_differences: 0; decoding_differences: 0; decoding_difference_lines: —; sample_line: 1; sample_ids: 464, 14760, 286, 11361, 11, 416, 5045, 15722; tensor: owner: torch.Tensor; shape: 8; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/example.py --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-example.json" |
@@ -318,7 +318,7 @@ Original selected nodes:
 | placement_scope | — |
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
-| assertions | vocab_file: bert-wordpiece-vocab.txt; vocab_entries: 1433; sample_tokens: training, wordpiece, is, v, ##er, ##y, e, ##as, ##y, .; sample_ids: 626, 545, 333, 59, 112, 86, 42, 185, 86, 17; decoded: training wordpiece is very easy.; tensor: owner: torch.Tensor; shape: 10; dtype: torch.int64; device: cpu |
+| assertions | vocab_file: bert-wordpiece-vocab.txt; vocab_entries: 1434; sample_tokens: training, wordpiece, is, v, ##er, ##y, e, ##as, ##y, .; sample_ids: 626, 546, 333, 59, 112, 105, 42, 185, 105, 17; decoded: training wordpiece is very easy.; reload_ids_match: True; tensor: owner: torch.Tensor; shape: 10; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/train_bert_wordpiece.py --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-train-bert-wordpiece.json" |
@@ -349,7 +349,7 @@ Original selected nodes:
 | placement_scope | — |
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
-| assertions | vocab_file: bpe-bytelevel-vocab.json; vocab_entries: 1790; merges: 1531; sample_tokens: ĠT, rain, ing, ĠB, yte, Level, ĠBPE, Ġis, Ġ, ver, y, Ġe, as, y; sample_ids: 406, 428, 274, 850, 660, 753, 1663, 590, 223, 573, 91, 636, 360, 91; decoded_round_trip:  Training ByteLevel BPE is very easy; tensor: owner: torch.Tensor; shape: 14; dtype: torch.int64; device: cpu |
+| assertions | vocab_file: bpe-bytelevel-vocab.json; vocab_entries: 1790; merges: 1531; sample_tokens: ĠT, rain, ing, ĠB, yte, Level, ĠBPE, Ġis, Ġ, ver, y, Ġe, as, y; sample_ids: 406, 428, 274, 850, 660, 753, 1663, 590, 223, 573, 91, 636, 360, 91; decoded_round_trip:  Training ByteLevel BPE is very easy; reload_ids_match: True; tensor: owner: torch.Tensor; shape: 14; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/train_bytelevel_bpe.py --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-train-bytelevel-bpe.json" |
@@ -411,7 +411,7 @@ Original selected nodes:
 | placement_scope | — |
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
-| assertions | jieba_pre_tokenize: 永和, 0, 2, 服装, 2, 4, 饰品, 4, 6, 有限公司, 6, 10; odd_number_pre_tokenize: 1, 0, 1, 122, 1, 4, 3, 4, 5, 3, 5, 6; normalized:  hello there my dear dear friend!; custom_decoder_type: Decoder; tensor: owner: torch.Tensor; shape: 3; dtype: torch.int64; device: cpu |
+| assertions | jieba_pre_tokenize: 永和, 0, 2, 服装, 2, 4, 饰品, 4, 6, 有限公司, 6, 10; odd_number_pre_tokenize: 1, 0, 1, 122, 1, 4, 3, 4, 5, 3, 5, 6; normalized:  hello there my dear dear friend!; custom_decoder_type: Decoder; custom_decoder_output: —; custom_decoder_error: Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'; tensor: owner: torch.Tensor; shape: 3; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/custom_components.py --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-custom-components.json" |
@@ -442,7 +442,7 @@ Original selected nodes:
 | placement_scope | — |
 | scope | Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime |
 | selection | — |
-| assertions | annotations: 9; bert_tokens: 114; roberta_tokens: 291; html_chars: 12928, 14143, 15227; unk_token_regex_sample: aaa[udsnk]aaa; unk_token_regex_match: False; tensor: owner: torch.Tensor; shape: 114; dtype: torch.int64; device: cpu |
+| assertions | annotations: 9; bert_tokens: 114; roberta_tokens: 291; html_chars: 12928, 14143, 15227; shell_cells: wget https://s3.amazonaws.com/models.huggingface.co/bert/bert-base-uncased-vocab.txt -O /tmp/bert-base-uncased-vocab.txt, wget "https://s3.amazonaws.com/models.huggingface.co/bert/roberta-base-vocab.json" -O /tmp/roberta-base-vocab.json, wget "https://s3.amazonaws.com/models.huggingface.co/bert/roberta-base-merges.txt" -O /tmp/roberta-base-merges.txt; input_sha256: /tmp/bert-base-uncased-vocab.txt: 07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3; /tmp/roberta-base-vocab.json: 9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655; /tmp/roberta-base-merges.txt: 1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5; unk_token_regex_sample: aaa[udsnk]aaa; unk_token_regex_match: False; tensor: owner: torch.Tensor; shape: 114; dtype: torch.int64; device: cpu |
 | upstream | version: 0.22.2; wheel_sha256: 369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67; payload_sha256: 72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17 |
 | setup_results |  |
 | command | python tools/run_official_example.py --task bindings/python/examples/using_the_visualizer.ipynb --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/evidence/official-example-using-the-visualizer.json" |
