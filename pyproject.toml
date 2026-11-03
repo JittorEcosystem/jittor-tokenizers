@@ -12,6 +12,7 @@ dependencies = ["tokenizers==0.22.2"]
 [project.optional-dependencies]
 compat = ["jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf", "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat"]
 test = ["pytest==7.4.4", "numpy==2.2.6", "PyYAML==6.0.3"]
+examples = ["transformers==4.57.1", "datasets==4.8.5", "huggingface-hub==0.36.2", "tqdm==4.70.1", "jieba==0.42.1", "ipython==8.30.0"]
 [tool.setuptools.packages.find]
 include = ["jittor_tokenizers*"]
 namespaces = false

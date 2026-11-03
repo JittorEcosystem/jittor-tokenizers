@@ -22,4 +22,13 @@ python tools/run_example.py --backend torch --evidence "$STATE/example-torch.jso
 
 Declare the representative script, input, dtype, device, tolerances and target level before execution. L1 checks execution; L2 compares outputs/state and relevant gradients under identical configurations; L3 checks multi-step state and save/reload; L4 uses realistic sizes, synchronized warmup and speed/peak-memory thresholds. Backward is not applicable to pure data/tokenization and its reason belongs in the configuration record.
 
+## Official examples
+
+```bash
+python tools/run_official_example.py --task bindings/python/examples/train_bert_wordpiece.py \
+  --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/wordpiece.json"
+```
+
+`--task` selects a hash-locked official example; the script runs unchanged in an isolated tree outside the checkout. Notebook shell cells are skipped and their inputs are staged from the fixtures directory. Fixtures must provide `corpus.txt`, `bert-base-uncased-vocab.txt`, `roberta-base-vocab.json` and `roberta-base-merges.txt`; the visualizer notebook uses the official fixed `/tmp` paths. `--update-results` writes a verified record, including Jittor tensor ownership and fallback counters, to `support/results.json`.
+
 Recorded CPU configuration: 71 official normalization, pre-tokenization and decoding tests pass. The local WordLevel example produces the same fixed token IDs and a 2×2 int64 tensor in independent native PyTorch and Jittor environments.

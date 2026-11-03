@@ -22,4 +22,13 @@ python tools/run_example.py --backend torch --evidence "$STATE/example-torch.jso
 
 代表配置在运行前声明脚本、输入、dtype、设备、容差和目标等级。L1 验证执行；L2 对比相同配置的输出/状态及相关梯度；L3 验证多步状态和保存恢复；L4 用真实规模、同步预热、速度与峰值内存阈值验收。纯数据或分词的反向不适用，理由随配置记录。
 
+## 官方示例
+
+```bash
+python tools/run_official_example.py --task bindings/python/examples/train_bert_wordpiece.py \
+  --backend jittor --fixtures "$STATE/fixtures" --evidence "$STATE/wordpiece.json"
+```
+
+`--task` 选择哈希锁定的官方示例，脚本在仓外隔离目录原样执行；Notebook 的 shell 单元跳过，输入由 fixtures 预置。fixtures 需包含 `corpus.txt`、`bert-base-uncased-vocab.txt`、`roberta-base-vocab.json` 与 `roberta-base-merges.txt`；可视化 Notebook 使用官方固定的 `/tmp` 路径。`--update-results` 把已验证记录（含 Jittor 张量所有权与 fallback 计数）写入 `support/results.json`。
+
 已记录的 CPU 配置：官方归一化、预分词与解码单测71项通过。本地 WordLevel 示例在独立原生 PyTorch 与 Jittor 环境中得到相同固定 token ID 和2×2 int64张量。
