@@ -142,6 +142,14 @@ def test_official_python_examples_include_visualization_notebook():
     new=next(row for row in scope['upstream_features'] if row['sources']==[path])
     assert all(claim['status']=='unverified' for claim in new['backends'].values())
 
+def test_every_official_example_has_a_runner_and_fixture_contract():
+    from run_official_example import FIXTURES,HANDLERS
+    lock=provenance.check_source()
+    examples={row['sources'][0] for row in catalog.discover(lock) if row['group']=='examples'}
+    assert examples==set(HANDLERS)==set(FIXTURES)
+    assert all(isinstance(names,list) for names in FIXTURES.values())
+
+
 def test_device_claims_require_matching_candidate_records():
     source='examples/x.py'
     row={'id':'example:'+source,'group':'examples','sources':[source],'backends':{d:{'status':'unverified'} for d in validation_report.DEVICES}}
