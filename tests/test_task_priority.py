@@ -28,3 +28,16 @@ def test_manual_priority_controls_both_languages_and_pages(reverse):
         assert positions==sorted(positions)
         wording='recommended implementation priority' if english else '建议实施优先级'
         assert wording in matrix and wording in ledger
+
+
+def test_all_official_example_scenarios_are_separate_and_core_first():
+    import catalog, provenance
+    lock = provenance.check_source()
+    rows = [row for row in catalog.discover(lock) if row['group'] == 'examples']
+    expected = {path for path in lock['files'] if path.startswith('bindings/python/examples/') and path.endswith(('.py', '.ipynb'))}
+    names = json.loads((ROOT / 'support/tasks.json').read_text())
+    assert {row['sources'][0] for row in rows} == expected == set(names)
+    assert len(rows) == len(expected)
+    order = list(names)
+    assert order.index('bindings/python/examples/example.py') < order.index('bindings/python/examples/train_bytelevel_bpe.py')
+    assert order.index('bindings/python/examples/train_with_datasets.py') < order.index('bindings/python/examples/custom_components.py') < order.index('bindings/python/examples/using_the_visualizer.ipynb')

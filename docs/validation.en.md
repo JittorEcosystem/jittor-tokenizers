@@ -19,7 +19,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 <a id="bindings-python-examples-example-py"></a>
 
-## Example
+## Token encoding and decoding
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/example.py)
 
@@ -32,7 +32,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 <a id="bindings-python-examples-train-bert-wordpiece-py"></a>
 
-## Train bert wordpiece
+## WordPiece tokenizer training
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/train_bert_wordpiece.py)
 
@@ -45,7 +45,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 <a id="bindings-python-examples-train-bytelevel-bpe-py"></a>
 
-## Train bytelevel bpe
+## Byte-level BPE tokenizer training
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/train_bytelevel_bpe.py)
 
@@ -58,22 +58,9 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 <a id="bindings-python-examples-train-with-datasets-py"></a>
 
-## Train with datasets
+## Tokenizer training from datasets
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/train_with_datasets.py)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="bindings-python-examples-using-the-visualizer-ipynb"></a>
-
-## Tokenization and annotation visualization
-
-[Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/using_the_visualizer.ipynb)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -87,6 +74,19 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 ## Custom components
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/custom_components.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="bindings-python-examples-using-the-visualizer-ipynb"></a>
+
+## Tokenization and annotation visualization
+
+[Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/using_the_visualizer.ipynb)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
