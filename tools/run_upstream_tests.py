@@ -21,7 +21,7 @@ class Reports:
     def pytest_runtest_logreport(self,report):
         self.reports.append(dict(nodeid=report.nodeid,when=report.when,outcome=report.outcome,wasxfail=getattr(report,'wasxfail',None)))
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--backend',choices=['host','torch','jittor'],default='host');p.add_argument('--suite',default='offline');p.add_argument('--evidence',type=Path,required=True);p.add_argument('nodes',nargs='*');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--backend',choices=['host','torch','jittor'],default='host');p.add_argument('--suite',default='offline');p.add_argument('--evidence',type=Path,required=True);p.add_argument('--update-results',action='store_true');p.add_argument('nodes',nargs='*');a=p.parse_args()
     out=a.evidence.resolve()
     if ROOT==out or ROOT in out.parents:raise ValueError('Evidence must be outside checkout')
     out.parent.mkdir(parents=True,exist_ok=True)
@@ -58,5 +58,10 @@ def main():
             record['error']=type(error).__name__+': '+str(error);traceback.print_exc();code=1
         record.update(exit_code=code,collected=plugin.collected,reports=plugin.reports,collection_errors=plugin.collection_errors)
         json.dump(record,stream,indent=2);stream.write('\n')
+    if code==0 and a.update_results:
+        path=ROOT/'support/results.json';results=json.loads(path.read_text());key='official-'+a.backend+'-'+a.suite
+        results.setdefault('official_runs',{})[key]=record
+        path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
+        print('Recorded',key)
     return code
 if __name__=='__main__':raise SystemExit(main())
