@@ -12,6 +12,8 @@ python tools/run_upstream_tests.py --backend host --suite offline --evidence "$S
 
 官方测试原件在仓外临时树执行，保留原始 conftest、pytest 配置和 fixtures。套件默认离线，拦截网络连接；用位置参数传入原始测试路径或节点可替换默认选择。执行前后校验安装包完整 wheel payload。
 
+完整官方套件（17 个测试文件）使用 `--suite full --data "$STATE/official-test-data"`；`--data` 把预先下载的官方测试数据复制到隔离树的 `tests/data`，使上游 fixture 不需要联网。完整套件还需要 `pytest-asyncio`（异步 tokenizer API 用例）。
+
 Host 数据与 Rust 分词结果按 Host 记录。张量验收需要真实 Jittor Tensor 所有权、固定 core/compat 源码文件、明确设备、零 fallback 和独立原生 PyTorch 对照。
 
 ```bash

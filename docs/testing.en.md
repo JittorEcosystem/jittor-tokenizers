@@ -12,6 +12,8 @@ python tools/run_upstream_tests.py --backend host --suite offline --evidence "$S
 
 Official tests execute from an external temporary tree with original conftest, pytest configuration and fixtures. Suites are offline and reject network connections. Positional official paths or nodes replace the default selection. Complete installed wheel payload is checked before and after execution.
 
+The complete official suite (17 test files) runs with `--suite full --data "$STATE/official-test-data"`; `--data` copies pre-downloaded official test data into the isolated `tests/data`, so upstream fixtures need no network. The full suite also requires `pytest-asyncio` for the asynchronous tokenizer API tests.
+
 Data and Rust tokenization assertions are recorded as Host results. Tensor acceptance requires Jittor Tensor ownership, fixed core/compat source files, explicit device placement, zero fallback and an independent native PyTorch reference.
 
 ```bash

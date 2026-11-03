@@ -11,6 +11,25 @@
       "tests/bindings/test_normalizers.py",
       "tests/bindings/test_pre_tokenizers.py",
       "tests/bindings/test_decoders.py"
+    ],
+    "full": [
+      "tests/bindings/test_decoders.py",
+      "tests/bindings/test_encoding.py",
+      "tests/bindings/test_models.py",
+      "tests/bindings/test_normalizers.py",
+      "tests/bindings/test_pre_tokenizers.py",
+      "tests/bindings/test_processors.py",
+      "tests/bindings/test_tokenizer.py",
+      "tests/bindings/test_trainers.py",
+      "tests/documentation/test_pipeline.py",
+      "tests/documentation/test_quicktour.py",
+      "tests/documentation/test_tutorial_train_from_iterators.py",
+      "tests/implementations/test_base_tokenizer.py",
+      "tests/implementations/test_bert_wordpiece.py",
+      "tests/implementations/test_byte_level_bpe.py",
+      "tests/implementations/test_char_bpe.py",
+      "tests/implementations/test_sentencepiece.py",
+      "tests/test_serialization.py"
     ]
   }
 }

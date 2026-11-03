@@ -8,7 +8,7 @@
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [部分验证](validation.md#unit-tests) | [不适用](validation.md#unit-tests) | [不适用](validation.md#unit-tests) | [不适用](validation.md#unit-tests) |
+| [单测](testing.md) | [验证](validation.md#unit-tests) | [不适用](validation.md#unit-tests) | [不适用](validation.md#unit-tests) | [不适用](validation.md#unit-tests) |
 | [分词编码与解码](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/example.py) | [部分验证](validation.md#bindings-python-examples-example-py) | [不适用](validation.md#bindings-python-examples-example-py) | [不适用](validation.md#bindings-python-examples-example-py) | [不适用](validation.md#bindings-python-examples-example-py) |
 | [WordPiece 训练](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/train_bert_wordpiece.py) | [验证](validation.md#bindings-python-examples-train-bert-wordpiece-py) | [不适用](validation.md#bindings-python-examples-train-bert-wordpiece-py) | [不适用](validation.md#bindings-python-examples-train-bert-wordpiece-py) | [不适用](validation.md#bindings-python-examples-train-bert-wordpiece-py) |
 | [Byte-level BPE 训练](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/train_bytelevel_bpe.py) | [验证](validation.md#bindings-python-examples-train-bytelevel-bpe-py) | [不适用](validation.md#bindings-python-examples-train-bytelevel-bpe-py) | [不适用](validation.md#bindings-python-examples-train-bytelevel-bpe-py) | [不适用](validation.md#bindings-python-examples-train-bytelevel-bpe-py) |
