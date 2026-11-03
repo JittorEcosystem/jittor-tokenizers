@@ -1,8 +1,4 @@
 {
-  "bindings/python/examples/custom_components.py": {
-    "zh": "自定义分词组件",
-    "en": "Custom components"
-  },
   "bindings/python/examples/example.py": {
     "zh": "分词编码",
     "en": "Example"
@@ -22,5 +18,9 @@
   "bindings/python/examples/using_the_visualizer.ipynb": {
     "zh": "分词结果与标注可视化",
     "en": "Tokenization and annotation visualization"
+  },
+  "bindings/python/examples/custom_components.py": {
+    "zh": "自定义分词组件",
+    "en": "Custom components"
   }
 }

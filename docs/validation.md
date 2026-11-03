@@ -2,26 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-按任务和芯片查看代表配置与验证结果。
+按建议实施优先级排序，先从上面的任务开始。按任务和芯片查看代表配置与验证结果。
 
 [支持范围](support.md) · [测试说明](testing.md)
 
 <a id="unit-tests"></a>
 
 ## 单测
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
-
-<a id="bindings-python-examples-custom-components-py"></a>
-
-## 自定义分词组件
-
-[官方任务](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/custom_components.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -87,6 +74,19 @@
 ## 分词结果与标注可视化
 
 [官方任务](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/using_the_visualizer.ipynb)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="bindings-python-examples-custom-components-py"></a>
+
+## 自定义分词组件
+
+[官方任务](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/custom_components.py)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

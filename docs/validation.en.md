@@ -2,26 +2,13 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Representative configurations and results by task and device.
+Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
 <a id="unit-tests"></a>
 
 ## Unit tests
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="bindings-python-examples-custom-components-py"></a>
-
-## Custom components
-
-[Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/custom_components.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -87,6 +74,19 @@ Representative configurations and results by task and device.
 ## Tokenization and annotation visualization
 
 [Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/using_the_visualizer.ipynb)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="bindings-python-examples-custom-components-py"></a>
+
+## Custom components
+
+[Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/custom_components.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
