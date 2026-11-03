@@ -95,6 +95,14 @@ def validation(tasks,results,english,preface=''):
             cases=registered(task['cases'],device)
             if not cases:
                 lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |');continue
+            if len(cases)>1 and {claim(c,device)['status'] for c in cases}=={'not_applicable'}:
+                # Uniform N/A claims need one compact row, not one per case.
+                reasons={claim(c,device).get('scope') for c in cases}
+                reason=next(iter(reasons)) if len(reasons)==1 else ', '.join(sorted(str(r) for r in reasons if r))
+                limitation=next((claim(c,device).get('limitations') or c.get('limitations') for c in cases if claim(c,device).get('limitations') or c.get('limitations')),None)
+                count=('All '+str(len(cases))+' cases' if english else '全部 '+str(len(cases))+' 项')
+                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(count+'; scope: '+str(reason))+' | '+label('not_applicable',english)+' | — | '+inline(limitation or ('Other configurations' if english else '其他配置'))+' |')
+                continue
             for case in cases:
                 c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if task_complete(task['cases'],device) else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'

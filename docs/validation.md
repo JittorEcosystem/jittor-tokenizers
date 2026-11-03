@@ -15,9 +15,9 @@
 | CPU | test:bindings/python/tests/bindings/test_decoders.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | 部分验证 | [执行摘要](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
 | CPU | test:bindings/python/tests/bindings/test_normalizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | 部分验证 | [执行摘要](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
 | CPU | test:bindings/python/tests/bindings/test_pre_tokenizers.py; scope: Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders | 部分验证 | [执行摘要](#execution-official-jittor-offline) | 14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations) |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 全部 17 项; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | 全部 17 项; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | 全部 17 项; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-example-py"></a>
 
@@ -28,9 +28,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/example.py; scope: BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; GPT-2 decode 0 differences | 部分验证 | [执行摘要](#execution-official-example-example) | BERT decode text differs from transformers on 4/22 lines (9, 15, 18, 20): the Rust WordPiece decoder leaves apostrophe splits (aren ' t) that transformers clean-up joins (aren't); upstream decoder semantics, not a Jittor defect |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/example.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-train-bert-wordpiece-py"></a>
 
@@ -41,9 +41,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/train_bert_wordpiece.py; scope: WordPiece training on fixtures/corpus.txt; saved vocab reloads and encodes identically | 验证 | [执行摘要](#execution-official-example-train-bert-wordpiece) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/train_bert_wordpiece.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/train_bert_wordpiece.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/train_bert_wordpiece.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-train-bytelevel-bpe-py"></a>
 
@@ -54,9 +54,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/train_bytelevel_bpe.py; scope: Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges reload and decode round trip | 验证 | [执行摘要](#execution-official-example-train-bytelevel-bpe) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/train_bytelevel_bpe.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/train_bytelevel_bpe.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/train_bytelevel_bpe.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-train-with-datasets-py"></a>
 
@@ -67,9 +67,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/train_with_datasets.py; scope: BPE training on the official wikitext-103-raw-v1 train split (1,801,350 rows); sample encode | 验证 | [执行摘要](#execution-official-example-train-with-datasets) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/train_with_datasets.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/train_with_datasets.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/train_with_datasets.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-custom-components-py"></a>
 
@@ -80,9 +80,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/custom_components.py; scope: Jieba custom pre-tokenizer and NFKC/lowercase normalizer verified on the example inputs | 部分验证 | [执行摘要](#execution-official-example-custom-components) | The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls decode_chain() on custom decoders; the attached decoder raises AttributeError (upstream example limitation) |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/custom_components.py; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="bindings-python-examples-using-the-visualizer-ipynb"></a>
 
@@ -93,9 +93,9 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | example:bindings/python/examples/using_the_visualizer.ipynb; scope: Official notebook executed including its wget cells (official SHA256 inputs); BERT/RoBERTa HTML and annotation assertions | 验证 | [执行摘要](#execution-official-example-using-the-visualizer) | 其他配置 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | example:bindings/python/examples/using_the_visualizer.ipynb; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| AMD / ROCm | example:bindings/python/examples/using_the_visualizer.ipynb; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
+| Ascend | example:bindings/python/examples/using_the_visualizer.ipynb; scope: 主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement | 不适用 | — | 其他配置 |
 
 <a id="execution-results"></a>
 

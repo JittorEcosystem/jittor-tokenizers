@@ -171,6 +171,28 @@ def test_full_verification_requires_complete_evidence():
     assert validation_report.status(complete,'cuda')=='unverified'
 
 
+def test_accelerator_cells_are_not_applicable_with_bilingual_reason():
+    reason='主机侧文本/分词工作流，官方 guide 不涉及张量设备放置 / Host-side text/tokenization workflow; the official guide documents no tensor device placement'
+    def row(index):
+        item={'id':'test:tests/test_%d.py'%index,'group':'tests','sources':['tests/test_%d.py'%index],'backends':{d:{'status':'unverified'} for d in validation_report.DEVICES}}
+        for device in ('cuda','rocm','ascend'):item['backends'][device]={'status':'not_applicable','scope':reason}
+        return item
+    lock={'repository':'repo','commit':'fixed','files':{'tests/test_1.py':'h','tests/test_2.py':'h'}}
+    tasks=validation_report.make_tasks({'cases':[],'upstream_features':[row(1),row(2)]},lock,{})
+    cases=tasks[0]['cases']
+    assert all(validation_report.status(cases,device)=='not_applicable' for device in ('cuda','rocm','ascend'))
+    assert validation_report.label('not_applicable',False)=='不适用'
+    assert validation_report.label('not_applicable',True)=='Not applicable'
+    for english in (False,True):
+        ledger=validation_report.validation(tasks,{'official_runs':{}},english)
+        assert ledger.count(reason)==3
+        assert ('All 2 cases' if english else '全部 2 项') in ledger
+    broken=copy.deepcopy(row(1));del broken['backends']['cuda']['scope']
+    tasks_without_reason=validation_report.make_tasks({'cases':[],'upstream_features':[broken,row(2)]},lock,{})
+    with pytest.raises(ValueError,match='Not applicable requires a reason'):
+        validation_report.validate(tasks_without_reason,{'official_runs':{}})
+
+
 def test_device_claims_require_matching_candidate_records():
     source='examples/x.py'
     row={'id':'example:'+source,'group':'examples','sources':[source],'backends':{d:{'status':'unverified'} for d in validation_report.DEVICES}}
