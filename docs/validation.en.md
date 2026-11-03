@@ -82,6 +82,19 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
+<a id="bindings-python-examples-using-the-visualizer-ipynb"></a>
+
+## Tokenization and annotation visualization
+
+[Official task](https://github.com/huggingface/tokenizers/blob/f383101a26663708484cac0727792aad74f78234/bindings/python/examples/using_the_visualizer.ipynb)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
 <a id="execution-results"></a>
 
 ## Execution summaries

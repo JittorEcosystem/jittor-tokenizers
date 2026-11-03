@@ -23,11 +23,27 @@ def discover(lock):
             entries.append(dict(id='task:'+source,group='examples',sources=[source],official_title=item['title'],entry_kind='official-guide'))
     else:
         for source in lock['files']:
-            if not source.startswith('bindings/python/examples/') or not source.endswith('.py'):continue
-            tree=ast.parse((ROOT/'upstream/snapshot'/source).read_text())
-            calls={node.func.attr if isinstance(node.func,ast.Attribute) else node.func.id if isinstance(node.func,ast.Name) else '' for node in ast.walk(tree) if isinstance(node,ast.Call)}
-            if not calls & {'parse_args','print','train','train_from_iterator'}:continue
-            entries.append(dict(id='example:'+source,group='examples',sources=[source],entry_kind='official-script'))
+            if not source.startswith('bindings/python/examples/'):continue
+            path=ROOT/'upstream/snapshot'/source
+            if source.endswith('.ipynb'):
+                notebook=json.loads(path.read_text())
+                cells=[''.join(cell['source']) for cell in notebook['cells'] if cell['cell_type']=='code']
+                runnable=False
+                for cell in cells:
+                    # Shell/IPython cells prepare inputs; Python cells demonstrate the API.
+                    cell='\n'.join(line for line in cell.splitlines() if not line.lstrip().startswith(('!','%')))
+                    try:tree=ast.parse(cell)
+                    except SyntaxError:continue
+                    runnable=runnable or any(isinstance(node,ast.Call) for node in ast.walk(tree))
+                if not runnable:continue
+                kind='official-notebook'
+            elif source.endswith('.py'):
+                tree=ast.parse(path.read_text())
+                calls={node.func.attr if isinstance(node.func,ast.Attribute) else node.func.id if isinstance(node.func,ast.Name) else '' for node in ast.walk(tree) if isinstance(node,ast.Call)}
+                if not calls & {'parse_args','print','train','train_from_iterator'}:continue
+                kind='official-script'
+            else:continue
+            entries.append(dict(id='example:'+source,group='examples',sources=[source],entry_kind=kind))
     return sorted(entries,key=lambda x:(x['group']!='tests',x['sources'][0]))
 def refresh(scope,entries):
     old={row['id']:row for row in scope['upstream_features']};wanted={row['id'] for row in entries}

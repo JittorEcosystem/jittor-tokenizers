@@ -10,6 +10,7 @@
     "bindings/python/examples/train_bert_wordpiece.py": "58ebba107e08b4c45703c9ba9aad14d143142c8592949e4903ae8e06c830421e",
     "bindings/python/examples/train_bytelevel_bpe.py": "ec2d5897b2646b8017acbbfa404c212e0142dae05d7df0cf4a3c43e4d0b68d26",
     "bindings/python/examples/train_with_datasets.py": "ec1360215d7e8f03c9d5abcb9b29d010f012c7ea5675498e89b70b7a950c4269",
+    "bindings/python/examples/using_the_visualizer.ipynb": "26f2b0631f6168d440caba51c5b3c0f037a9e3f2b9cea167c928c8b60474cead",
     "bindings/python/pyproject.toml": "5c72b502d2551eed9e4d66c5428dcb8b96f7bd9ff1061a654c646b82621eaf57",
     "bindings/python/setup.cfg": "32e7d02fa00cb911b747f419942188de07ebd841aa89bde7ce9c256173ffd696",
     "bindings/python/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",

@@ -467,6 +467,28 @@
         }
       },
       "entry_kind": "official-script"
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "id": "example:bindings/python/examples/using_the_visualizer.ipynb",
+      "group": "examples",
+      "sources": [
+        "bindings/python/examples/using_the_visualizer.ipynb"
+      ],
+      "entry_kind": "official-notebook"
     }
   ]
 }

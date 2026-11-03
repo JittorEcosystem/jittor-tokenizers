@@ -18,5 +18,9 @@
   "bindings/python/examples/train_with_datasets.py": {
     "zh": "数据集分词训练",
     "en": "Train with datasets"
+  },
+  "bindings/python/examples/using_the_visualizer.ipynb": {
+    "zh": "分词结果与标注可视化",
+    "en": "Tokenization and annotation visualization"
   }
 }

@@ -127,3 +127,14 @@ def test_vllm_template_is_task_first_and_preserves_execution_details():
             assert all(node in ledger for node in run.get('collected',[]))
             for field in ('scope','selection','assertions'):
                 if run.get(field):assert validation_report.inline(run[field]) in ledger
+
+
+def test_official_python_examples_include_visualization_notebook():
+    lock=provenance.check_source();rows=catalog.discover(lock)
+    path='bindings/python/examples/using_the_visualizer.ipynb'
+    row=next(row for row in rows if row['sources']==[path])
+    assert row['group']=='examples' and row['entry_kind']=='official-notebook'
+    assert set(row['sources'])<=set(lock['files'])
+    scope=catalog.refresh({'cases':[],'upstream_features':[]},rows)
+    new=next(row for row in scope['upstream_features'] if row['sources']==[path])
+    assert all(claim['status']=='unverified' for claim in new['backends'].values())
