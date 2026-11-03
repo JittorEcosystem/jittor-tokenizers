@@ -13,8 +13,11 @@ def test_official_scope_is_complete_and_current():
     assert scope['upstream_features']
     names=json.loads((ROOT/'support/tasks.json').read_text())
     tasks=validation_report.make_tasks(scope,lock,names)
+    results=json.loads((ROOT/'support/results.json').read_text())
     assert tasks[0]['id']=='unit-tests'
-    assert all(row['backends'][device]['status']=='unverified' for row in scope['upstream_features'] for device in catalog.DEVICES)
+    states={case['status'] for row in scope['upstream_features'] for case in row['backends'].values()}
+    assert states<=validation_report.STATES
+    validation_report.validate(tasks,results)
 
 @pytest.mark.parametrize('mutation',['change','extra','missing','symlink'])
 def test_snapshot_changes_are_rejected(tmp_path,monkeypatch,mutation):
@@ -138,3 +141,17 @@ def test_official_python_examples_include_visualization_notebook():
     scope=catalog.refresh({'cases':[],'upstream_features':[]},rows)
     new=next(row for row in scope['upstream_features'] if row['sources']==[path])
     assert all(claim['status']=='unverified' for claim in new['backends'].values())
+
+def test_device_claims_require_matching_candidate_records():
+    source='examples/x.py'
+    row={'id':'example:'+source,'group':'examples','sources':[source],'backends':{d:{'status':'unverified'} for d in validation_report.DEVICES}}
+    row['backends']['cpu']={'status':'supported','run_id':'run'}
+    scope={'cases':[],'upstream_features':[row]}
+    tasks=validation_report.make_tasks(scope,{'repository':'repo','commit':'fixed','files':{source:'hash'}},{source:{'zh':'示例','en':'Example'}})
+    with pytest.raises(ValueError,match='Missing execution record'):
+        validation_report.validate(tasks,{'official_runs':{}})
+    validation_report.validate(tasks,{'official_runs':{'run':{'backend':'jittor','device':'cpu','exit_code':0}}})
+    rejected=[{'backend':'host','device':'cpu','exit_code':0},{'backend':'jittor','device':'cuda','exit_code':0},{'backend':'jittor','device':'cpu','exit_code':1}]
+    for run in rejected:
+        with pytest.raises(ValueError,match='Accepted record is not matching candidate execution'):
+            validation_report.validate(tasks,{'official_runs':{'run':run}})

@@ -1,7 +1,7 @@
 """Generate paired support and validation pages from locked official scope."""
 import argparse,json
 from provenance import ROOT,check_source
-from validation_report import make_tasks,support,validation
+from validation_report import make_tasks,support,validate,validation
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--update',action='store_true');a=p.parse_args()
@@ -10,8 +10,11 @@ def main():
     expected={path for path in lock['files'] if '/tests/' in '/'+path and path.rsplit('/',1)[-1].startswith('test_') and path.endswith('.py')}
     actual={row['sources'][0] for row in scope['upstream_features'] if row['group']=='tests'}
     if expected!=actual:raise ValueError('Official test inventory is missing or stale')
-    if any(c['status']!='unverified' for row in scope['upstream_features'] for c in row['backends'].values()):raise ValueError('This host runner cannot grant tensor-device support; add a reviewed device evidence protocol first')
     tasks=make_tasks(scope,lock,names)
+    # A device claim is granted only by a candidate execution record. validate()
+    # requires a jittor record on the claimed device with exit code 0 for every
+    # accepted status, so host and cross-device records cannot grant support.
+    validate(tasks,results)
     for english in (False,True):
         suffix='.en' if english else ''
         for name,content in [('support',support(tasks,results,english)),('validation',validation(tasks,results,english))]:

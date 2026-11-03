@@ -116,6 +116,8 @@
 | framework_source_commit | — |
 | fallback_before | — |
 | fallback_after | — |
+| tensor_owner | — |
+| device_acceptance | False |
 | placement_scope | — |
 | scope | Host data/tokenizer assertions |
 | selection | tests/bindings/test_normalizers.py, tests/bindings/test_pre_tokenizers.py, tests/bindings/test_decoders.py |
@@ -216,6 +218,8 @@
 | framework_source_commit | — |
 | fallback_before | — |
 | fallback_after | — |
+| tensor_owner | native torch |
+| device_acceptance | False |
 | placement_scope | — |
 | scope | — |
 | selection | — |
@@ -245,6 +249,8 @@
 | framework_source_commit | 0a23c2410cf3571e15200466b4caf4019f90d8cf |
 | fallback_before | 0 |
 | fallback_after | 0 |
+| tensor_owner | jittor.Var |
+| device_acceptance | False |
 | placement_scope | — |
 | scope | — |
 | selection | — |
