@@ -9,7 +9,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-jittor-offline",
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
         },
         "cuda": {
           "status": "unverified"
@@ -72,7 +74,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-jittor-offline",
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
         },
         "cuda": {
           "status": "unverified"
@@ -93,7 +97,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-jittor-offline",
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
         },
         "cuda": {
           "status": "unverified"
@@ -361,7 +367,9 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-custom-components",
+          "scope": "Jieba and custom normalizer, pre-tokenizer and decoder assertions"
         },
         "cuda": {
           "status": "unverified"
@@ -388,7 +396,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-example",
+          "scope": "BERT WordPiece on 22 fixed lines; Rust/transformers token-ID parity (0 differences), decode differences recorded"
         },
         "cuda": {
           "status": "unverified"
@@ -410,7 +420,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-train-bert-wordpiece",
+          "scope": "WordPiece training on fixtures/corpus.txt; saved vocab and sample encode/decode"
         },
         "cuda": {
           "status": "unverified"
@@ -432,7 +444,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-train-bytelevel-bpe",
+          "scope": "Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges and decode round trip"
         },
         "cuda": {
           "status": "unverified"
@@ -454,7 +468,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-train-with-datasets",
+          "scope": "BPE training from the cached wikitext-103-raw-v1 train split; sample encode"
         },
         "cuda": {
           "status": "unverified"
@@ -471,7 +487,9 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official-example-using-the-visualizer",
+          "scope": "Official notebook with BERT/RoBERTa fixtures; rendered HTML and annotation assertions"
         },
         "cuda": {
           "status": "unverified"

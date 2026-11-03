@@ -1438,6 +1438,1794 @@
       "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
       "fallback_after": 0,
       "exit_code": 0
+    },
+    "official-example-example": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/example.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {
+        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      },
+      "command": "python tools/run_official_example.py --task bindings/python/examples/example.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-example.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "config": "bert",
+        "input_lines": 22,
+        "encoded_sequences": 22,
+        "ids_differences": 0,
+        "decoding_differences": 4,
+        "first_ids": [
+          101,
+          102
+        ],
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            2
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "46de67e19754d927049d1472e70acb9f299376bd5da24e303572e5ac883e6c79",
+      "stdout_tail": "Running Bert tokenizer\nTokenizing 22 lines\nRust tokenizer took: 0.0005483627319335938 sec\nTransformer tokenizer took: 0.005445003509521484 sec\nSpeedUp Ratio: 9.929565217391305\nIds differences: 0\nDecoding differences: 4\n",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/example"
+    },
+    "official-example-train-bert-wordpiece": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/train_bert_wordpiece.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {
+        "corpus.txt": "2ed8ca125309ad893a52e963b3606f533098b2eb32105df04d88aa50e510e6c7"
+      },
+      "command": "python tools/run_official_example.py --task bindings/python/examples/train_bert_wordpiece.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-bert-wordpiece.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "vocab_file": "bert-wordpiece-vocab.txt",
+        "vocab_entries": 1433,
+        "sample_tokens": [
+          "training",
+          "wordpiece",
+          "is",
+          "v",
+          "##er",
+          "##y",
+          "e",
+          "##as",
+          "##y",
+          "."
+        ],
+        "sample_ids": [
+          626,
+          545,
+          333,
+          59,
+          112,
+          86,
+          42,
+          185,
+          86,
+          17
+        ],
+        "decoded": "training wordpiece is very easy.",
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            10
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/train-bert-wordpiece"
+    },
+    "official-example-train-bytelevel-bpe": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/train_bytelevel_bpe.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {
+        "corpus.txt": "2ed8ca125309ad893a52e963b3606f533098b2eb32105df04d88aa50e510e6c7"
+      },
+      "command": "python tools/run_official_example.py --task bindings/python/examples/train_bytelevel_bpe.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-bytelevel-bpe.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "vocab_file": "bpe-bytelevel-vocab.json",
+        "vocab_entries": 1790,
+        "merges": 1531,
+        "sample_tokens": [
+          "ĠT",
+          "rain",
+          "ing",
+          "ĠB",
+          "yte",
+          "Level",
+          "ĠBPE",
+          "Ġis",
+          "Ġ",
+          "ver",
+          "y",
+          "Ġe",
+          "as",
+          "y"
+        ],
+        "sample_ids": [
+          406,
+          428,
+          274,
+          850,
+          660,
+          753,
+          1663,
+          590,
+          223,
+          573,
+          91,
+          636,
+          360,
+          91
+        ],
+        "decoded_round_trip": " Training ByteLevel BPE is very easy",
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            14
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "ac70ff9e0e5a85dc917bb23f26c2cc79bc2a6d2773da6e1f7536561d70335d7c",
+      "stdout_tail": "['ĠT', 'rain', 'ing', 'ĠB', 'yte', 'Level', 'ĠBPE', 'Ġis', 'Ġ', 'ver', 'y', 'Ġe', 'as', 'y']\n",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/train-bytelevel-bpe"
+    },
+    "official-example-train-with-datasets": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/train_with_datasets.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {},
+      "command": "python tools/run_official_example.py --task bindings/python/examples/train_with_datasets.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-with-datasets.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "dataset": "wikitext-103-raw-v1",
+        "dataset_rows": 1801350,
+        "vocab_entries": 30000,
+        "sample_tokens": [
+          "token",
+          "izer",
+          "training",
+          "from",
+          "dat",
+          "ase",
+          "ts"
+        ],
+        "sample_ids": [
+          27308,
+          13483,
+          6609,
+          4828,
+          13234,
+          5071,
+          4849
+        ],
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            7
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_tail": "",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/train-with-datasets"
+    },
+    "official-example-custom-components": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/custom_components.py",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {},
+      "command": "python tools/run_official_example.py --task bindings/python/examples/custom_components.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-custom-components.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "jieba_pre_tokenize": [
+          [
+            "永和",
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            "服装",
+            [
+              2,
+              4
+            ]
+          ],
+          [
+            "饰品",
+            [
+              4,
+              6
+            ]
+          ],
+          [
+            "有限公司",
+            [
+              6,
+              10
+            ]
+          ]
+        ],
+        "odd_number_pre_tokenize": [
+          [
+            "1",
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "122",
+            [
+              1,
+              4
+            ]
+          ],
+          [
+            "3",
+            [
+              4,
+              5
+            ]
+          ],
+          [
+            "3",
+            [
+              5,
+              6
+            ]
+          ]
+        ],
+        "normalized": " hello there my dear dear friend!",
+        "custom_decoder_type": "Decoder",
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            3
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "5f92e6175b2730b01a7dbdd5db1fe14e5fe694a08693e3177db068f21fcd761e",
+      "stdout_tail": "PreTokenize: 永和服装饰品有限公司\n[('永和', (0, 2)), ('服装', (2, 4)), ('饰品', (4, 6)), ('有限公司', (6, 10))]\nPreTokenize: 112233\n[('1', (0, 1)), ('122', (1, 4)), ('3', (4, 5)), ('3', (5, 6))]\nNormalize: 1234 ℌ𝔢𝔩𝔩𝔬    𝔱𝔥𝔢𝔯𝔢 𝓂𝓎 𝒹ℯ𝒶𝓇 𝕕𝕖𝕒𝕣    𝕗𝕣𝕚𝕖𝕟𝕕!\n hello there my dear dear friend!\n",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/custom-components"
+    },
+    "official-example-using-the-visualizer": {
+      "kind": "official-example",
+      "task": "bindings/python/examples/using_the_visualizer.ipynb",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
+      "fixtures": {
+        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "roberta-base-vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "roberta-base-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "command": "python tools/run_official_example.py --task bindings/python/examples/using_the_visualizer.ipynb --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-using-the-visualizer.json\"",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "assertions": {
+        "annotations": 9,
+        "bert_tokens": 114,
+        "roberta_tokens": 291,
+        "html_chars": [
+          12928,
+          14143,
+          15227
+        ],
+        "unk_token_regex_sample": "aaa[udsnk]aaa",
+        "unk_token_regex_match": false,
+        "tensor": {
+          "owner": "torch.Tensor",
+          "shape": [
+            114
+          ],
+          "dtype": "torch.int64",
+          "device": "cpu"
+        }
+      },
+      "stdout_sha256": "0a18292ce54c424e0c09f94318bf57dfbb378d09d3ea80fd47dd48704c75d36a",
+      "stdout_tail": "<IPython.core.display.HTML object>\n<IPython.core.display.HTML object>\n<IPython.core.display.HTML object>\n<IPython.core.display.HTML object>\n",
+      "fallback_after": 0,
+      "upstream_after": "f383101a26663708484cac0727792aad74f78234",
+      "exit_code": 0,
+      "workdir": "/home/yizhang/.local/state/jittor-tokenizers/work/using-the-visualizer"
+    },
+    "official-jittor-offline": {
+      "kind": "official-tests",
+      "backend": "jittor",
+      "device": "cpu",
+      "device_acceptance": false,
+      "scope": "Selected official assertions with CPU runtime ownership",
+      "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
+      "upstream": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "selection": [
+        "tests/bindings/test_normalizers.py",
+        "tests/bindings/test_pre_tokenizers.py",
+        "tests/bindings/test_decoders.py"
+      ],
+      "hardware": "AMD EPYC 7763 64-Core Processor",
+      "python": "3.11.18",
+      "framework_payload_sha256": "5de7336b411889239bfc5c6bd5e788cc309704f7dbdcd94ae25570bdd3aec9aa",
+      "fallback_before": 0,
+      "tensor_owner": "jittor.Var",
+      "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "fallback_after": 0,
+      "upstream_after": {
+        "version": "0.22.2",
+        "wheel_sha256": "369cc9fc8cc10cb24143873a0d95438bb8ee257bb80c71989e3ee290e8d72c67",
+        "payload_sha256": "72d286b86be6a4952742bd1f9db4c8af0829e2cf19bec6292ce4f676d4e8db17"
+      },
+      "exit_code": 0,
+      "collected": [
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_strip_accents",
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_handle_chinese_chars",
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_clean_text",
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_lowercase",
+        "tests/bindings/test_normalizers.py::TestBertNormalizer::test_can_modify",
+        "tests/bindings/test_normalizers.py::TestSequence::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestSequence::test_can_make_sequences",
+        "tests/bindings/test_normalizers.py::TestSequence::test_set_item",
+        "tests/bindings/test_normalizers.py::TestSequence::test_item_getters_and_setters",
+        "tests/bindings/test_normalizers.py::TestLowercase::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestLowercase::test_lowercase",
+        "tests/bindings/test_normalizers.py::TestStrip::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestStrip::test_left_strip",
+        "tests/bindings/test_normalizers.py::TestStrip::test_right_strip",
+        "tests/bindings/test_normalizers.py::TestStrip::test_full_strip",
+        "tests/bindings/test_normalizers.py::TestStrip::test_can_modify",
+        "tests/bindings/test_normalizers.py::TestPrepend::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestPrepend::test_prepend",
+        "tests/bindings/test_normalizers.py::TestPrepend::test_can_modify",
+        "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_instantiate",
+        "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_normalizer_interface",
+        "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_has_alphabet",
+        "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_can_modify",
+        "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_manual_reload",
+        "tests/bindings/test_pre_tokenizers.py::TestSplit::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestWhitespace::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestWhitespaceSplit::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestBertPreTokenizer::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_can_modify",
+        "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_can_modify",
+        "tests/bindings/test_pre_tokenizers.py::TestPunctuation::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestSequence::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestSequence::test_bert_like",
+        "tests/bindings/test_pre_tokenizers.py::TestSequence::test_set_item",
+        "tests/bindings/test_pre_tokenizers.py::TestSequence::test_item_getters_and_setters",
+        "tests/bindings/test_pre_tokenizers.py::TestDigits::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestDigits::test_can_modify",
+        "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_pre_tokenize_str",
+        "tests/bindings/test_pre_tokenizers.py::TestUnicodeScripts::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_instantiate",
+        "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_camel_case",
+        "tests/bindings/test_decoders.py::TestByteLevel::test_instantiate",
+        "tests/bindings/test_decoders.py::TestByteLevel::test_decoding",
+        "tests/bindings/test_decoders.py::TestByteLevel::test_manual_reload",
+        "tests/bindings/test_decoders.py::TestReplace::test_instantiate",
+        "tests/bindings/test_decoders.py::TestReplace::test_decoding",
+        "tests/bindings/test_decoders.py::TestWordPiece::test_instantiate",
+        "tests/bindings/test_decoders.py::TestWordPiece::test_decoding",
+        "tests/bindings/test_decoders.py::TestWordPiece::test_can_modify",
+        "tests/bindings/test_decoders.py::TestByteFallback::test_instantiate",
+        "tests/bindings/test_decoders.py::TestByteFallback::test_decoding",
+        "tests/bindings/test_decoders.py::TestFuse::test_instantiate",
+        "tests/bindings/test_decoders.py::TestFuse::test_decoding",
+        "tests/bindings/test_decoders.py::TestStrip::test_instantiate",
+        "tests/bindings/test_decoders.py::TestStrip::test_decoding",
+        "tests/bindings/test_decoders.py::TestMetaspace::test_instantiate",
+        "tests/bindings/test_decoders.py::TestMetaspace::test_decoding",
+        "tests/bindings/test_decoders.py::TestMetaspace::test_can_modify",
+        "tests/bindings/test_decoders.py::TestBPEDecoder::test_instantiate",
+        "tests/bindings/test_decoders.py::TestBPEDecoder::test_decoding",
+        "tests/bindings/test_decoders.py::TestBPEDecoder::test_can_modify",
+        "tests/bindings/test_decoders.py::TestCTCDecoder::test_instantiate",
+        "tests/bindings/test_decoders.py::TestCTCDecoder::test_decoding",
+        "tests/bindings/test_decoders.py::TestCTCDecoder::test_can_modify",
+        "tests/bindings/test_decoders.py::TestSequenceDecoder::test_instantiate",
+        "tests/bindings/test_decoders.py::TestSequenceDecoder::test_decoding"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_strip_accents",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_strip_accents",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_strip_accents",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_handle_chinese_chars",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_handle_chinese_chars",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_handle_chinese_chars",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_clean_text",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_clean_text",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_clean_text",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_lowercase",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_lowercase",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_lowercase",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestBertNormalizer::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_can_make_sequences",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_can_make_sequences",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_can_make_sequences",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_set_item",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_set_item",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_set_item",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_lowercase",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_lowercase",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestLowercase::test_lowercase",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_left_strip",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_left_strip",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_left_strip",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_right_strip",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_right_strip",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_right_strip",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_full_strip",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_full_strip",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_full_strip",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestStrip::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_prepend",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_prepend",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_prepend",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestPrepend::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_normalizer_interface",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_normalizer_interface",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_normalizers.py::TestCustomNormalizer::test_normalizer_interface",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_has_alphabet",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_has_alphabet",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_has_alphabet",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_manual_reload",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_manual_reload",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestByteLevel::test_manual_reload",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSplit::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSplit::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSplit::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespace::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespace::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespace::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespaceSplit::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespaceSplit::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestWhitespaceSplit::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestBertPreTokenizer::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestBertPreTokenizer::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestBertPreTokenizer::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestMetaspace::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCharDelimiterSplit::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestPunctuation::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestPunctuation::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestPunctuation::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_bert_like",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_bert_like",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_bert_like",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_set_item",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_set_item",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_set_item",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestSequence::test_item_getters_and_setters",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestDigits::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_pre_tokenize_str",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_pre_tokenize_str",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestFixedLength::test_pre_tokenize_str",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestUnicodeScripts::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestUnicodeScripts::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestUnicodeScripts::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_camel_case",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_camel_case",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_pre_tokenizers.py::TestCustomPreTokenizer::test_camel_case",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_manual_reload",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_manual_reload",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteLevel::test_manual_reload",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestReplace::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestWordPiece::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestByteFallback::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestFuse::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestStrip::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestMetaspace::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestBPEDecoder::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_can_modify",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_can_modify",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestCTCDecoder::test_can_modify",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_instantiate",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_instantiate",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_instantiate",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_decoding",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_decoding",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null
+        },
+        {
+          "nodeid": "tests/bindings/test_decoders.py::TestSequenceDecoder::test_decoding",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null
+        }
+      ],
+      "collection_errors": []
     }
   }
 }
