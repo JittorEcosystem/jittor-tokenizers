@@ -2,11 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Generated from the same scope and evidence as the support matrix. Each task has a stable section.
+Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
-
-Host tooling checks: 26 passed.
 
 <a id="unit-tests"></a>
 
@@ -14,10 +12,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="bindings-python-examples-custom-components-py"></a>
 
@@ -27,10 +25,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="bindings-python-examples-example-py"></a>
 
@@ -40,10 +38,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="bindings-python-examples-train-bert-wordpiece-py"></a>
 
@@ -53,10 +51,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="bindings-python-examples-train-bytelevel-bpe-py"></a>
 
@@ -66,10 +64,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="bindings-python-examples-train-with-datasets-py"></a>
 
@@ -79,10 +77,10 @@ Host tooling checks: 26 passed.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="execution-results"></a>
 
@@ -244,3 +242,6 @@ Original selected nodes:
 | error | — |
 
 Original selected nodes:
+
+
+Host tooling checks: 27 passed.

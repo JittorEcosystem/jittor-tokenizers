@@ -108,3 +108,22 @@ def test_candidate_rejects_native_tensor_owner(monkeypatch):
     monkeypatch.setitem(sys.modules,'jittor',SimpleNamespace(Var=type('JittorVar',(),{})))
     with pytest.raises(ValueError,match='Candidate Tensor is not Jittor'):
         with _runtime.runtime('jittor'):pass
+
+
+def test_vllm_template_is_task_first_and_preserves_execution_details():
+    lock=provenance.check_source();scope=catalog.check()
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    tasks=validation_report.make_tasks(scope,lock,names)
+    for english in (False,True):
+        support=validation_report.support(tasks,results,english)
+        ledger=validation_report.validation(tasks,results,english)
+        assert 'NVIDIA / CUDA' in support and 'AMD / ROCm' in support
+        assert '## ' not in support
+        host_label='Host tooling checks:' if english else 'Host 工具检查：'
+        assert ledger.index('<a id="unit-tests">') < ledger.index('<a id="execution-results">') < ledger.index(host_label)
+        for key,run in results['official_runs'].items():
+            assert ledger.index('<a id="execution-'+validation_report.anchor(key)+'">') < ledger.index(host_label)
+            assert all(node in ledger for node in run.get('collected',[]))
+            for field in ('scope','selection','assertions'):
+                if run.get(field):assert validation_report.inline(run[field]) in ledger
