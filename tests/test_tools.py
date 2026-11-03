@@ -57,6 +57,25 @@ def test_framework_proof_checks_bytes_not_directory_names(tmp_path,monkeypatch,m
 def test_official_paths_cannot_escape_or_invent_targets(node):
     with pytest.raises(ValueError):select([node],{'test_root':'','files':{'tests/test_x.py':'hash'}})
 
+def test_official_test_data_is_staged_with_hashes(tmp_path):
+    from run_upstream_tests import stage_data
+    source=tmp_path/'data';source.mkdir();(source/'vocab.txt').write_text('v');(source/'nested').mkdir()
+    tree=tmp_path/'python';tree.mkdir()
+    staged=stage_data(source,tree)
+    assert (tree/'tests/data/vocab.txt').read_text()=='v'
+    assert staged=={'vocab.txt':hashlib.sha256(b'v').hexdigest()}
+    with pytest.raises(ValueError,match='Data directory is missing'):stage_data(tmp_path/'missing',tree)
+    empty=tmp_path/'empty';empty.mkdir()
+    with pytest.raises(ValueError,match='Data directory is empty'):stage_data(empty,tree)
+
+def test_full_suite_covers_the_official_test_inventory():
+    lock=provenance.check_source();prefix=lock['test_root']
+    expect={path[len(prefix):] for path in lock['files']
+            if '/tests/' in '/'+path and Path(path).name.startswith('test_') and path.endswith('.py')}
+    assert set(provenance.config()['suites']['full'])==expect
+    assert len(expect)==17
+
+
 @pytest.mark.parametrize('outcome,xfail',[('skipped',None),('failed',None),('passed','expected')])
 def test_skips_and_xfails_are_not_real_passes(outcome,xfail):
     assert not real_pass([{'when':'call','outcome':outcome,'wasxfail':xfail}])
