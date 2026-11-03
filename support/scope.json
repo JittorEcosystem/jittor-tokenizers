@@ -9,9 +9,10 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-jittor-offline",
-          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders",
+          "limitations": "14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations)"
         },
         "cuda": {
           "status": "unverified"
@@ -74,9 +75,10 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-jittor-offline",
-          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders",
+          "limitations": "14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations)"
         },
         "cuda": {
           "status": "unverified"
@@ -97,9 +99,10 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-jittor-offline",
-          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders"
+          "scope": "Official offline suite: 71 tests in normalizers, pre-tokenizers and decoders",
+          "limitations": "14 of 17 official test files are outside the default offline suite (models, trainers, serialization, documentation, implementations)"
         },
         "cuda": {
           "status": "unverified"
@@ -369,7 +372,8 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official-example-custom-components",
-          "scope": "Jieba and custom normalizer, pre-tokenizer and decoder assertions"
+          "scope": "Jieba custom pre-tokenizer and NFKC/lowercase normalizer verified on the example inputs",
+          "limitations": "The upstream CustomDecoder implements decode(), but tokenizers 0.22 calls decode_chain() on custom decoders; the attached decoder raises AttributeError (upstream example limitation)"
         },
         "cuda": {
           "status": "unverified"
@@ -398,7 +402,8 @@
         "cpu": {
           "status": "bounded_pass",
           "run_id": "official-example-example",
-          "scope": "BERT WordPiece on 22 fixed lines; Rust/transformers token-ID parity (0 differences), decode differences recorded"
+          "scope": "BERT and GPT-2 configurations on 22 fixed lines; 0 token-ID differences each; GPT-2 decode 0 differences",
+          "limitations": "BERT decode text differs from transformers on 4/22 lines (9, 15, 18, 20): the Rust WordPiece decoder leaves apostrophe splits (aren ' t) that transformers clean-up joins (aren't); upstream decoder semantics, not a Jittor defect"
         },
         "cuda": {
           "status": "unverified"
@@ -420,9 +425,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-train-bert-wordpiece",
-          "scope": "WordPiece training on fixtures/corpus.txt; saved vocab and sample encode/decode"
+          "scope": "WordPiece training on fixtures/corpus.txt; saved vocab reloads and encodes identically"
         },
         "cuda": {
           "status": "unverified"
@@ -444,9 +449,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-train-bytelevel-bpe",
-          "scope": "Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges and decode round trip"
+          "scope": "Byte-level BPE training on fixtures/corpus.txt; saved vocab/merges reload and decode round trip"
         },
         "cuda": {
           "status": "unverified"
@@ -468,9 +473,9 @@
       ],
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-train-with-datasets",
-          "scope": "BPE training from the cached wikitext-103-raw-v1 train split; sample encode"
+          "scope": "BPE training on the official wikitext-103-raw-v1 train split (1,801,350 rows); sample encode"
         },
         "cuda": {
           "status": "unverified"
@@ -487,9 +492,9 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official-example-using-the-visualizer",
-          "scope": "Official notebook with BERT/RoBERTa fixtures; rendered HTML and annotation assertions"
+          "scope": "Official notebook executed including its wget cells (official SHA256 inputs); BERT/RoBERTa HTML and annotation assertions"
         },
         "cuda": {
           "status": "unverified"

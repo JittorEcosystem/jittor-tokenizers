@@ -1447,7 +1447,14 @@
       "device_acceptance": false,
       "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
       "fixtures": {
-        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "gpt2-vocab.json": "f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f",
+        "gpt2-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
+      "official_fixtures": {
+        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "gpt2-vocab.json": "f6bd25a65e4e63ca31360e9fb11c7e4f9a391a78385d640acd814092dd6eee4f",
+        "gpt2-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
       },
       "command": "python tools/run_official_example.py --task bindings/python/examples/example.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-example.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
@@ -1463,26 +1470,70 @@
       "tensor_owner": "jittor.Var",
       "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
       "assertions": {
-        "config": "bert",
-        "input_lines": 22,
-        "encoded_sequences": 22,
-        "ids_differences": 0,
-        "decoding_differences": 4,
-        "first_ids": [
-          101,
-          102
-        ],
-        "tensor": {
-          "owner": "torch.Tensor",
-          "shape": [
-            2
-          ],
-          "dtype": "torch.int64",
-          "device": "cpu"
+        "configs": {
+          "bert": {
+            "input_lines": 22,
+            "encoded_sequences": 22,
+            "ids_differences": 0,
+            "decoding_differences": 4,
+            "decoding_difference_lines": [
+              9,
+              15,
+              18,
+              20
+            ],
+            "sample_line": 1,
+            "sample_ids": [
+              101,
+              1996,
+              16729,
+              1997,
+              18750,
+              1010,
+              2011,
+              5199,
+              12420,
+              102
+            ],
+            "tensor": {
+              "owner": "torch.Tensor",
+              "shape": [
+                10
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          },
+          "gpt2": {
+            "input_lines": 22,
+            "encoded_sequences": 22,
+            "ids_differences": 0,
+            "decoding_differences": 0,
+            "decoding_difference_lines": [],
+            "sample_line": 1,
+            "sample_ids": [
+              464,
+              14760,
+              286,
+              11361,
+              11,
+              416,
+              5045,
+              15722
+            ],
+            "tensor": {
+              "owner": "torch.Tensor",
+              "shape": [
+                8
+              ],
+              "dtype": "torch.int64",
+              "device": "cpu"
+            }
+          }
         }
       },
-      "stdout_sha256": "46de67e19754d927049d1472e70acb9f299376bd5da24e303572e5ac883e6c79",
-      "stdout_tail": "Running Bert tokenizer\nTokenizing 22 lines\nRust tokenizer took: 0.0005483627319335938 sec\nTransformer tokenizer took: 0.005445003509521484 sec\nSpeedUp Ratio: 9.929565217391305\nIds differences: 0\nDecoding differences: 4\n",
+      "stdout_sha256": "af8b92e536dc144c26ce2115ed562a0a1cb8fb195fafc9b4dcc13715a5d86318",
+      "stdout_tail": "Running Bert tokenizer\nTokenizing 22 lines\nRust tokenizer took: 0.0005483627319335938 sec\nTransformer tokenizer took: 0.00505828857421875 sec\nSpeedUp Ratio: 9.224347826086957\nIds differences: 0\nDecoding differences: 4\nRunning GPT-2 tokenizer\nTokenizing 22 lines\nRust tokenizer took: 0.0005295276641845703 sec\nTransformer tokenizer took: 0.0037300586700439453 sec\nSpeedUp Ratio: 7.044124268347591\nIds differences: 0\nDecoding differences: 0\n",
       "fallback_after": 0,
       "upstream_after": "f383101a26663708484cac0727792aad74f78234",
       "exit_code": 0,
@@ -1498,6 +1549,7 @@
       "fixtures": {
         "corpus.txt": "2ed8ca125309ad893a52e963b3606f533098b2eb32105df04d88aa50e510e6c7"
       },
+      "official_fixtures": {},
       "command": "python tools/run_official_example.py --task bindings/python/examples/train_bert_wordpiece.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-bert-wordpiece.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
       "upstream": {
@@ -1513,7 +1565,7 @@
       "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
       "assertions": {
         "vocab_file": "bert-wordpiece-vocab.txt",
-        "vocab_entries": 1433,
+        "vocab_entries": 1434,
         "sample_tokens": [
           "training",
           "wordpiece",
@@ -1528,17 +1580,18 @@
         ],
         "sample_ids": [
           626,
-          545,
+          546,
           333,
           59,
           112,
-          86,
+          105,
           42,
           185,
-          86,
+          105,
           17
         ],
         "decoded": "training wordpiece is very easy.",
+        "reload_ids_match": true,
         "tensor": {
           "owner": "torch.Tensor",
           "shape": [
@@ -1565,6 +1618,7 @@
       "fixtures": {
         "corpus.txt": "2ed8ca125309ad893a52e963b3606f533098b2eb32105df04d88aa50e510e6c7"
       },
+      "official_fixtures": {},
       "command": "python tools/run_official_example.py --task bindings/python/examples/train_bytelevel_bpe.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-bytelevel-bpe.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
       "upstream": {
@@ -1615,6 +1669,7 @@
           91
         ],
         "decoded_round_trip": " Training ByteLevel BPE is very easy",
+        "reload_ids_match": true,
         "tensor": {
           "owner": "torch.Tensor",
           "shape": [
@@ -1639,6 +1694,7 @@
       "device_acceptance": false,
       "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
       "fixtures": {},
+      "official_fixtures": {},
       "command": "python tools/run_official_example.py --task bindings/python/examples/train_with_datasets.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-train-with-datasets.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
       "upstream": {
@@ -1698,6 +1754,7 @@
       "device_acceptance": false,
       "scope": "Official example workflow with local fixtures; data/tokenizer assertions under the Jittor CPU runtime",
       "fixtures": {},
+      "official_fixtures": {},
       "command": "python tools/run_official_example.py --task bindings/python/examples/custom_components.py --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-custom-components.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
       "upstream": {
@@ -1774,6 +1831,8 @@
         ],
         "normalized": " hello there my dear dear friend!",
         "custom_decoder_type": "Decoder",
+        "custom_decoder_output": null,
+        "custom_decoder_error": "Exception: AttributeError: 'CustomDecoder' object has no attribute 'decode_chain'",
         "tensor": {
           "owner": "torch.Tensor",
           "shape": [
@@ -1802,6 +1861,11 @@
         "roberta-base-vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
         "roberta-base-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
       },
+      "official_fixtures": {
+        "bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "roberta-base-vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+        "roberta-base-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+      },
       "command": "python tools/run_official_example.py --task bindings/python/examples/using_the_visualizer.ipynb --backend jittor --fixtures \"$STATE/fixtures\" --evidence \"$STATE/evidence/official-example-using-the-visualizer.json\"",
       "upstream_commit": "f383101a26663708484cac0727792aad74f78234",
       "upstream": {
@@ -1824,6 +1888,16 @@
           14143,
           15227
         ],
+        "shell_cells": [
+          "wget https://s3.amazonaws.com/models.huggingface.co/bert/bert-base-uncased-vocab.txt -O /tmp/bert-base-uncased-vocab.txt",
+          "wget \"https://s3.amazonaws.com/models.huggingface.co/bert/roberta-base-vocab.json\" -O /tmp/roberta-base-vocab.json",
+          "wget \"https://s3.amazonaws.com/models.huggingface.co/bert/roberta-base-merges.txt\" -O /tmp/roberta-base-merges.txt"
+        ],
+        "input_sha256": {
+          "/tmp/bert-base-uncased-vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "/tmp/roberta-base-vocab.json": "9e7f63c2d15d666b52e21d250d2e513b87c9b713cfa6987a82ed89e5e6e50655",
+          "/tmp/roberta-base-merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5"
+        },
         "unk_token_regex_sample": "aaa[udsnk]aaa",
         "unk_token_regex_match": false,
         "tensor": {

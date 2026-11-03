@@ -42,14 +42,19 @@ def make_tasks(scope,lock,names):
 def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
+def task_complete(cases,device):
+    # Full coverage on a device needs every case to be an unbounded pass and no
+    # case or claim to record an uncovered part or a substitution.
+    if any(case.get('limitations') or claim(case,device).get('limitations') for case in cases):return False
+    return {claim(case,device)['status'] for case in cases}=={'supported'}
 def status(cases,device):
     states={claim(c,device)['status'] for c in cases}
-    if states&PASS:return 'partial'
+    if states&PASS:return 'verified' if task_complete(cases,device) else 'partial'
     # A failure or incompatibility in one selected configuration is not a task-wide conclusion.
     if states and len(states)==1 and next(iter(states)) in {'not_applicable','blocked'}:return next(iter(states))
     return 'unverified'
 def label(state,english):
-    labels={'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
+    labels={'verified':('验证','Verified'),'partial':('部分验证','Partially verified'),'unverified':('未验证','Unverified'),'blocked':('阻塞','Blocked'),'unsupported':('未支持','Unsupported'),'not_applicable':('不适用','Not applicable'),'failed':('失败','Failed')}
     return labels[state][int(english)]
 def validate(tasks,results):
     records=runs(results)
@@ -91,12 +96,13 @@ def validation(tasks,results,english,preface=''):
             if not cases:
                 lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |');continue
             for case in cases:
-                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state='partial' if c['status'] in PASS else c['status']
+                c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state=('verified' if task_complete(task['cases'],device) else 'partial') if c['status'] in PASS else c['status']
                 if run and run.get('exit_code') not in (None,0):state='failed'
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
                 evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
-                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
+                limitation=c.get('limitations') or case.get('limitations')
+                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(limitation or ('Other configurations' if english else '其他配置'))+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
     records=runs(results)
